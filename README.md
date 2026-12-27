@@ -5,11 +5,15 @@
 [![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=6366F1&center=true&vCenter=true&width=500&lines=Full-Stack+Developer;B.Tech+CSE+(AI+%26+ML)+Student;Cloud+%26+AI+Enthusiast;Always+Building+%26+Learning)](https://git.io/typing-svg)
 
 [![GitHub Profile](https://img.shields.io/badge/GitHub-TheAdityaBuilds-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheAdityaBuilds)
-[![3D Portfolio](https://img.shields.io/badge/3D_Portfolio-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://aditya-3d-portfolio.netlify.app)
 [![New Portfolio](https://img.shields.io/badge/Portfolio-aboutaditya.lovable.app-FF6B6B?style=for-the-badge&logo=lovable&logoColor=white)](https://aboutaditya.lovable.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adityapandey9669)
+[![3D Portfolio](https://img.shields.io/badge/3D_Portfolio-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://aditya-3d-portfolio.netlify.app)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adityapandey9669/)
+[![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/aditypandey_9669/)
 [![Email](https://img.shields.io/badge/Contact-Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ap294105@gmail.com)
+
 ![Vercel Top 21% Deployer](https://img.shields.io/badge/Vercel-Top_21%25_Deployer-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Open to Work](https://img.shields.io/badge/Status-Open_for_Internships_%26_Collaborations-10B981?style=for-the-badge)
+![Profile Views](https://komarev.com/ghpvc/?username=TheAdityaBuilds&color=6366F1&style=for-the-badge)
 
 </div>
 
@@ -37,10 +41,12 @@ Welcome to my corner of GitHub! I'm a passionate student and independent develop
 | [Academix](https://github.com/TheAdityaBuilds/Academix-School-Management-System-At-Industrial-Grade) | Industrial-grade School Management System for administration, academics, and finance workflows | TypeScript, React, Python, FastAPI, SQLite |
 | [OmniStudy AI](https://github.com/TheAdityaBuilds/omnistudy-ai) | AI-powered study suite generating mind maps, flashcards, quizzes, study guides, and essay grading from notes & PDFs | React, Flask, Gemini API, Kotlin |
 | [WhatsApp Clone](https://github.com/TheAdityaBuilds/whatsapp-clone) | End-to-end encrypted messaging web and Android clone with real-time chat UX | JavaScript, Node.js, Socket.io, Web Crypto, Kotlin |
-| [Personal Portfolio (v2)](https://aboutaditya.lovable.app) | Modern personal portfolio showcasing projects, skills, and achievements | React, TypeScript, Lovable |
 | [3D Portfolio](https://github.com/TheAdityaBuilds/aditya-portfolio) | Interactive 3D web portfolio with project showcase, support plans, and admin portal | JavaScript, Three.js, React, Netlify |
+| [Personal Portfolio (v2)](https://aboutaditya.lovable.app) | Modern personal portfolio showcasing projects, skills, and achievements | React, TypeScript, Lovable |
 | [CarPlayBrowser](https://github.com/TheAdityaBuilds/CarPlayBrowser) | iOS web browser for Apple CarPlay built with Swift and GitHub Actions CI | Swift, iOS, CarPlay, XcodeGen |
 | [PROJECT-J.A.I](https://github.com/TheAdityaBuilds/PROJECT-J.A.I) | Local AI assistant with web terminal, Ollama integration, and hardened command routing | Python, Ollama, HTML/CSS/JS |
+| [AGRA-UNI](https://github.com/TheAdityaBuilds/AGRA-UNI) | Smart-city & university web platform project | TypeScript, React, Web |
+| [Campus2Cloud Preview](https://github.com/TheAdityaBuilds/campus2cloudpreview) | Cloud-focused web platform preview and deployment workspace | TypeScript, React, Cloud |
 
 ---
 
@@ -108,6 +114,8 @@ Welcome to my corner of GitHub! I'm a passionate student and independent develop
 
 ![Aditya's GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=TheAdityaBuilds&theme=radical&hide_border=true)
 
+![Aditya's Activity Graph](https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=TheAdityaBuilds&theme=react-dark&hide_border=true)
+
 </div>
 
 ---
@@ -129,15 +137,26 @@ Welcome to my corner of GitHub! I'm a passionate student and independent develop
 
 ---
 
+## 🐍 Contribution Snake
+
+<div align="center">
+
+![Contribution Snake](https://raw.githubusercontent.com/TheAdityaBuilds/TheAdityaBuilds/output/github-contribution-grid-snake-dark.svg)
+
+</div>
+
+---
+
 ## 🤝 Let's Connect
 
 <div align="center">
 
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheAdityaBuilds)
+[![New Portfolio](https://img.shields.io/badge/Portfolio-aboutaditya.lovable.app-FF6B6B?style=for-the-badge&logo=lovable&logoColor=white)](https://aboutaditya.lovable.app)
 [![3D Portfolio](https://img.shields.io/badge/3D_Portfolio-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://aditya-3d-portfolio.netlify.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adityapandey9669)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ap294105@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adityapandey9669/)
 [![Instagram](https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/aditypandey_9669/)
+[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ap294105@gmail.com)
 
 ### 💡 *"Always building, always learning."*
 
