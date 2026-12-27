@@ -8,7 +8,7 @@
 
 <div align="center">
 
-[![GitHub Profile](https://img.shields.io/badge/GitHub-ap294105--cloud-0D1117?style=for-the-badge&logo=github&logoColor=white&color=6C63FF)](https://github.com/ap294105-cloud)
+[![GitHub Profile](https://img.shields.io/badge/GitHub-TheAdityaBuilds-0D1117?style=for-the-badge&logo=github&logoColor=white&color=6C63FF)](https://github.com/TheAdityaBuilds)
 [![Email](https://img.shields.io/badge/Contact-Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ap294105@gmail.com)
 
 </div>
@@ -31,11 +31,11 @@ Welcome to my corner of GitHub! I'm a passionate student and developer navigatin
 
 | Project | Description | Stack |
 | :--- | :--- | :--- |
-| [**CampusCash**](https://github.com/ap294105-cloud/CampusCash) | Full-stack student personal finance, budgeting, bill splitting, and workbook export PWA | TypeScript, React, Cloudflare Workers, D1 |
-| [**Visage AI Omni**](https://github.com/ap294105-cloud/visage-ai-omni) | Contactless facial biometric analysis platform with universal mobile app and admin console | TypeScript, React, Expo, FastAPI, MediaPipe |
-| [**Academix**](https://github.com/ap294105-cloud/Academix-School-Management-System-At-Industrial-Grade) | Industrial-grade School Management System for administration, academics, and finance workflows | TypeScript, React, Python, FastAPI, SQLite |
-| [**OmniStudy AI**](https://github.com/ap294105-cloud/omnistudy-ai) | AI-powered study suite generating mind maps, flashcards, quizzes, study guides, and essay grading from notes & PDFs | React, Flask, Gemini API, Kotlin |
-| [**WhatsApp Clone**](https://github.com/ap294105-cloud/whatsapp-clone) | End-to-end encrypted messaging web and Android clone with real-time chat UX | JavaScript, Node.js, Socket.io, Web Crypto, Kotlin |
+| [**CampusCash**](https://github.com/TheAdityaBuilds/CampusCash) | Full-stack student personal finance, budgeting, bill splitting, and workbook export PWA | TypeScript, React, Cloudflare Workers, D1 |
+| [**Visage AI Omni**](https://github.com/TheAdityaBuilds/visage-ai-omni) | Contactless facial biometric analysis platform with universal mobile app and admin console | TypeScript, React, Expo, FastAPI, MediaPipe |
+| [**Academix**](https://github.com/TheAdityaBuilds/Academix-School-Management-System-At-Industrial-Grade) | Industrial-grade School Management System for administration, academics, and finance workflows | TypeScript, React, Python, FastAPI, SQLite |
+| [**OmniStudy AI**](https://github.com/TheAdityaBuilds/omnistudy-ai) | AI-powered study suite generating mind maps, flashcards, quizzes, study guides, and essay grading from notes & PDFs | React, Flask, Gemini API, Kotlin |
+| [**WhatsApp Clone**](https://github.com/TheAdityaBuilds/whatsapp-clone) | End-to-end encrypted messaging web and Android clone with real-time chat UX | JavaScript, Node.js, Socket.io, Web Crypto, Kotlin |
 
 ---
 
