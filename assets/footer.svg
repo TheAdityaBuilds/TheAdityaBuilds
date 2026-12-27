@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="ft-title ft-desc">
+  <title id="ft-title">The Universe Is Not The Limit. It Is The Beginning.</title>
+  <desc id="ft-desc">Cinematic orbital horizon footer for Aditya Pandey's GitHub profile.</desc>
+  <defs>
+    
+    <radialGradient id="ft-bg" cx="50%" cy="45%" r="72%">
+      <stop offset="0%" stop-color="#0D132C"/>
+      <stop offset="55%" stop-color="#080B16"/>
+      <stop offset="100%" stop-color="#03040A"/>
+    </radialGradient>
+    <radialGradient id="ft-neb-b" cx="22%" cy="35%" r="48%">
+      <stop offset="0%" stop-color="#315EFB" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#03040A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ft-neb-v" cx="78%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#7957FF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#03040A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ft-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#21C7D9" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#315EFB" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#7957FF" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="ft-rule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#315EFB" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#21C7D9" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#7957FF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="ft-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="ft-limb" cx="50%" cy="115%" r="65%">
+      <stop offset="0%" stop-color="#315EFB" stop-opacity="0.45"/>
+      <stop offset="48%" stop-color="#21C7D9" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#03040A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="240" rx="18" fill="#03040A"/>
+  <rect width="1200" height="240" rx="18" fill="url(#ft-limb)"/>
+
+  <!-- chamakta hua planet horizon curve -->
+  <path d="M -80 235 Q 600 95 1280 235" fill="#03040A" stroke="url(#ft-rule)" stroke-width="2.2" filter="url(#ft-glow)"/>
+
+  <!-- halka sa ghoomta hua orbital satellite dot -->
+  <g transform="translate(600, 176)">
+    <ellipse rx="340" ry="32" fill="none" stroke="#7957FF" stroke-opacity="0.35" stroke-width="1.1" stroke-dasharray="4 10"/>
+    <circle r="3.8" fill="#21C7D9" filter="url(#ft-glow)">
+      <animateMotion dur="12s" repeatCount="indefinite" path="M -340 0 A 340 32 0 1 1 340 0 A 340 32 0 1 1 -340 0"/>
+    </circle>
+  </g>
+
+  <!-- sci-fi film ke end scene jaisa closing dialogue -->
+  <text x="600" y="88" text-anchor="middle" fill="#F5F7FC" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="6.5" filter="url(#ft-glow)">
+    THE UNIVERSE IS NOT THE LIMIT. IT IS THE BEGINNING.
+  </text>
+
+  <text x="600" y="122" text-anchor="middle" fill="#AAB4C8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="3.5">
+    ADITYA PANDEY  ·  ENGINEERED FOR THE FUTURE
+  </text>
+
+  <!-- sabse niche wali saaf final line -->
+  <rect x="220" y="218" width="760" height="1.4" fill="url(#ft-rule)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="238.5" rx="18" fill="none" stroke="url(#ft-border)" stroke-width="1.3"/>
+</svg>

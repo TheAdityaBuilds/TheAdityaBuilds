@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 46" width="430" height="46" role="img" aria-label="Explore Live Portfolio — aboutaditya.lovable.app">
+  <defs>
+    <linearGradient id="hp-bg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#080B16"/>
+      <stop offset="50%" stop-color="#0E1535"/>
+      <stop offset="100%" stop-color="#080B16"/>
+    </linearGradient>
+    <linearGradient id="hp-border" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#21C7D9" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#315EFB" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#7957FF" stop-opacity="0.7"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.75" y="0.75" width="428.5" height="44.5" rx="23" fill="url(#hp-bg)" stroke="url(#hp-border)" stroke-width="1.4"/>
+  <circle cx="24" cy="23" r="4" fill="#21C7D9">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="40" y="27" fill="#AAB4C8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2">LIVE PORTFOLIO //</text>
+  <text x="192" y="27.5" fill="#F5F7FC" font-family="'Segoe UI', -apple-system, sans-serif" font-size="13.5" font-weight="700" letter-spacing="0.5">aboutaditya.lovable.app</text>
+  <text x="402" y="27.5" text-anchor="middle" fill="#21C7D9" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="700">&#8599;</text>
+</svg>
