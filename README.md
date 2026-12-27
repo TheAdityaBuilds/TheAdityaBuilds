@@ -6,6 +6,7 @@
 
 [![GitHub Profile](https://img.shields.io/badge/GitHub-TheAdityaBuilds-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheAdityaBuilds)
 [![3D Portfolio](https://img.shields.io/badge/3D_Portfolio-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://aditya-3d-portfolio.netlify.app)
+[![New Portfolio](https://img.shields.io/badge/Portfolio-aboutaditya.lovable.app-FF6B6B?style=for-the-badge&logo=lovable&logoColor=white)](https://aboutaditya.lovable.app)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/adityapandey9669)
 [![Email](https://img.shields.io/badge/Contact-Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ap294105@gmail.com)
 ![Vercel Top 21% Deployer](https://img.shields.io/badge/Vercel-Top_21%25_Deployer-000000?style=for-the-badge&logo=vercel&logoColor=white)
@@ -36,6 +37,7 @@ Welcome to my corner of GitHub! I'm a passionate student and independent develop
 | [Academix](https://github.com/TheAdityaBuilds/Academix-School-Management-System-At-Industrial-Grade) | Industrial-grade School Management System for administration, academics, and finance workflows | TypeScript, React, Python, FastAPI, SQLite |
 | [OmniStudy AI](https://github.com/TheAdityaBuilds/omnistudy-ai) | AI-powered study suite generating mind maps, flashcards, quizzes, study guides, and essay grading from notes & PDFs | React, Flask, Gemini API, Kotlin |
 | [WhatsApp Clone](https://github.com/TheAdityaBuilds/whatsapp-clone) | End-to-end encrypted messaging web and Android clone with real-time chat UX | JavaScript, Node.js, Socket.io, Web Crypto, Kotlin |
+| [Personal Portfolio (v2)](https://aboutaditya.lovable.app) | Modern personal portfolio showcasing projects, skills, and achievements | React, TypeScript, Lovable |
 | [3D Portfolio](https://github.com/TheAdityaBuilds/aditya-portfolio) | Interactive 3D web portfolio with project showcase, support plans, and admin portal | JavaScript, Three.js, React, Netlify |
 | [CarPlayBrowser](https://github.com/TheAdityaBuilds/CarPlayBrowser) | iOS web browser for Apple CarPlay built with Swift and GitHub Actions CI | Swift, iOS, CarPlay, XcodeGen |
 | [PROJECT-J.A.I](https://github.com/TheAdityaBuilds/PROJECT-J.A.I) | Local AI assistant with web terminal, Ollama integration, and hardened command routing | Python, Ollama, HTML/CSS/JS |
