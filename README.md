@@ -94,10 +94,10 @@ Welcome to my corner of GitHub! I'm a passionate student and developer navigatin
 
 <div align="center">
 
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=ap294105-cloud&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=6C63FF&icon_color=6C63FF&text_color=C9D1D9" />
-<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=ap294105-cloud&theme=tokyonight&hide_border=true&background=0D1117&ring=6C63FF&fire=6C63FF&currStreakLabel=6C63FF" />
+<img width="49%" src="https://github-readme-stats.vercel.app/api?username=TheAdityaBuilds&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=6C63FF&icon_color=6C63FF&text_color=C9D1D9" />
+<img width="49%" src="https://github-readme-streak-stats.herokuapp.com/?user=TheAdityaBuilds&theme=tokyonight&hide_border=true&background=0D1117&ring=6C63FF&fire=6C63FF&currStreakLabel=6C63FF" />
 
-<img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=ap294105-cloud&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=6C63FF&text_color=C9D1D9" />
+<img width="40%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=TheAdityaBuilds&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=6C63FF&text_color=C9D1D9" />
 
 </div>
 
@@ -107,7 +107,7 @@ Welcome to my corner of GitHub! I'm a passionate student and developer navigatin
 
 <div align="center">
 
-![Trophies](https://github-profile-trophy.vercel.app/?username=ap294105-cloud&theme=discord&no-frame=true&no-bg=true&column=7&margin-w=10)
+![Trophies](https://github-profile-trophy.vercel.app/?username=TheAdityaBuilds&theme=discord&no-frame=true&no-bg=true&column=7&margin-w=10)
 
 </div>
 
@@ -118,7 +118,7 @@ Welcome to my corner of GitHub! I'm a passionate student and developer navigatin
 <div align="center">
 
 [![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ap294105@gmail.com)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ap294105-cloud)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheAdityaBuilds)
 
 </div>
 
