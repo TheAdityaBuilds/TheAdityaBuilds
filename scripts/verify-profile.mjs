@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * bhai ye script poore readme aur svgs ka final checking karta hai
- * kya kya check hota hai yaha:
- *   1. readme me koi html tag khula to nahi chhoot gaya aur har img me alt text hai ya nahi
- *   2. ./assets/ wale saare files asliyat me folder me pade hai ya nahi
- *   3. kisi svg me galti se <script>, bahar ka http image link ya html entity (&nbsp; type) to nahi ghus gaya
- *   4. saare live github stats aur portfolio links 200 OK de rahe hai ya nahi
+ * Profile README and SVG asset verification suite.
+ * Checks:
+ *   1. README.md structure, balanced HTML tags, unresolved placeholders, <img> alt text, and <a> href safety.
+ *   2. Existence and non-zero size of local assets referenced by README.md.
+ *   3. SVG XML 1.0 entity validity, closing tags, and GitHub CSP compliance.
+ *   4. Live remote telemetry endpoints (skippable via --skip-network or --offline).
  */
 
 import fs from 'node:fs';
@@ -16,6 +16,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const README_PATH = path.join(ROOT, 'README.md');
 const ASSETS_DIR = path.join(ROOT, 'assets');
+const SKIP_NETWORK = process.argv.includes('--skip-network') || process.argv.includes('--offline');
 
 let passes = 0;
 let failures = 0;
@@ -30,10 +31,18 @@ async function main() {
     process.exit(1);
   }
   const rawReadme = fs.readFileSync(README_PATH, 'utf8');
-  // pehle html comments hata dete hai taaki commented code ke tags ginti me panga na kare
   const activeReadme = rawReadme.replace(/<!--[\s\S]*?-->/g, '');
 
-  // github readme me ye tags allowed nahi hote, inko pakad ke check kar lo
+  const placeholderFailuresBefore = failures;
+  for (const token of ['YOUR_GITHUB_USERNAME', 'YOUR_LINKEDIN_USERNAME']) {
+    if (activeReadme.includes(token)) {
+      fail(`Unresolved template placeholder "${token}" found in active README.md`);
+    }
+  }
+  if (failures === placeholderFailuresBefore) {
+    pass('No unresolved template placeholders in active README.md');
+  }
+
   const tagFailuresBefore = failures;
   for (const bad of ['<script', '<style', '<iframe', '<svg']) {
     if (activeReadme.toLowerCase().includes(bad)) {
@@ -44,7 +53,6 @@ async function main() {
     pass('No forbidden inline tags (<script>, <style>, <iframe>, inline <svg>) in README.md');
   }
 
-  // jitne tags khule hai utne band bhi hone chahiye
   for (const tag of ['div', 'details', 'summary', 'p', 'a', 'sub']) {
     const opens = (activeReadme.match(new RegExp(`<${tag}(\\s|>)`, 'gi')) || []).length;
     const closes = (activeReadme.match(new RegExp(`</${tag}>`, 'gi')) || []).length;
@@ -55,23 +63,43 @@ async function main() {
     }
   }
 
-  // har active img tag ke paas proper src aur dhang ka alt hona zaruri hai
   const imgTags = [...activeReadme.matchAll(/<img\s+[^>]*>/gi)].map((m) => m[0]);
   const localSrcs = [];
   const remoteSrcs = [];
 
   const imgFailuresBefore = failures;
   for (const tag of imgTags) {
-    const srcMatch = tag.match(/src="([^"]+)"/i);
-    const altMatch = tag.match(/alt="([^"]+)"/i);
-    if (!srcMatch) fail(`<img> missing src: ${tag}`);
-    if (!altMatch || altMatch[1].trim().length < 5) fail(`<img> missing descriptive alt attribute: ${tag}`);
-    const src = srcMatch ? srcMatch[1] : '';
-    if (src.startsWith('./')) localSrcs.push(src);
-    else if (src.startsWith('http')) remoteSrcs.push(src);
+    const srcMatch = tag.match(/\bsrc=(?:"([^"]+)"|'([^']+)')/i);
+    const altMatch = tag.match(/\balt=(?:"([^"]+)"|'([^']+)')/i);
+    const src = srcMatch ? (srcMatch[1] || srcMatch[2] || '').trim() : '';
+    const alt = altMatch ? (altMatch[1] || altMatch[2] || '').trim() : '';
+    if (!src) fail(`<img> missing src: ${tag}`);
+    if (alt.length < 5) fail(`<img> missing descriptive alt attribute: ${tag}`);
+    if (/^https?:\/\//i.test(src)) remoteSrcs.push(src);
+    else if (src && !src.startsWith('data:')) localSrcs.push(src);
   }
   if (failures === imgFailuresBefore) {
     pass(`All ${imgTags.length} active <img> elements contain valid src and descriptive alt text`);
+  }
+
+  const anchorTags = [...activeReadme.matchAll(/<a\s+[^>]*>/gi)].map((m) => m[0]);
+  const linkFailuresBefore = failures;
+  for (const tag of anchorTags) {
+    const hrefMatch = tag.match(/\bhref=(?:"([^"]+)"|'([^']+)')/i);
+    const href = hrefMatch ? (hrefMatch[1] || hrefMatch[2] || '').trim() : '';
+    if (!href) {
+      fail(`<a> missing href: ${tag}`);
+    } else if (/^javascript:/i.test(href)) {
+      fail(`<a> uses forbidden javascript: URI: ${tag}`);
+    } else if (href.startsWith('./')) {
+      const target = path.resolve(ROOT, href);
+      if (!fs.existsSync(target)) {
+        fail(`<a> points to missing local path: ${href}`);
+      }
+    }
+  }
+  if (failures === linkFailuresBefore) {
+    pass(`All ${anchorTags.length} active <a> links contain valid, safe href targets`);
   }
 
   console.log('\n=== 2. Local Asset Integrity Audit ===');
@@ -102,17 +130,22 @@ async function main() {
       if (!content.includes('viewBox="')) {
         fail(`${file}: missing viewBox`);
       }
-      if (/<script/i.test(content)) {
-        fail(`${file}: contains forbidden <script>`);
+      if (!/<\/svg>\s*$/i.test(content)) {
+        fail(`${file}: missing closing </svg> tag`);
       }
-      if (/<image[^>]+href="https?:/i.test(content)) {
+      if (/<script|<foreignObject/i.test(content)) {
+        fail(`${file}: contains forbidden <script> or <foreignObject>`);
+      }
+      if (/javascript:/i.test(content)) {
+        fail(`${file}: contains forbidden javascript: URI`);
+      }
+      if (/<image[^>]+(?:xlink:)?href=["']https?:/i.test(content)) {
         fail(`${file}: contains external HTTP <image> blocked by GitHub SVG CSP`);
       }
       const entMatch = content.match(htmlOnlyEntities);
       if (entMatch) {
         fail(`${file}: contains HTML-only entity ${entMatch[0]} (invalid in strict XML 1.0)`);
       }
-      // xml comments hata ke check karo ki kahi khula '&' to nahi bach gaya warna browser xml error fek dega
       const noComments = content.replace(/<!--[\s\S]*?-->/g, '');
       const badAmp = noComments.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);/g, '');
       if (badAmp.includes('&')) {
@@ -127,20 +160,23 @@ async function main() {
   }
 
   console.log('\n=== 4. Live Remote Telemetry Endpoint Audit ===');
-  for (const url of remoteSrcs) {
-    const testUrl = url.replace(/YOUR_GITHUB_USERNAME/g, 'octocat');
-    try {
-      const res = await fetch(testUrl, { signal: AbortSignal.timeout(15000) });
-      const ct = res.headers.get('content-type') || '';
-      if (!res.ok) {
-        fail(`HTTP ${res.status} on ${testUrl}`);
-      } else if (!ct.includes('image/svg+xml') && !ct.includes('image/')) {
-        fail(`Unexpected Content-Type "${ct}" on ${testUrl}`);
-      } else {
-        pass(`HTTP ${res.status} [${ct}] -> ${url.split('?')[0]}`);
+  if (SKIP_NETWORK) {
+    pass(`Skipped ${remoteSrcs.length} remote telemetry endpoint checks (--skip-network)`);
+  } else {
+    for (const url of remoteSrcs) {
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
+        const ct = res.headers.get('content-type') || '';
+        if (!res.ok) {
+          fail(`HTTP ${res.status} on ${url}`);
+        } else if (!ct.includes('image/svg+xml') && !ct.includes('image/')) {
+          fail(`Unexpected Content-Type "${ct}" on ${url}`);
+        } else {
+          pass(`HTTP ${res.status} [${ct}] -> ${url.split('?')[0]}`);
+        }
+      } catch (err) {
+        fail(`Network error on ${url}: ${err.message}`);
       }
-    } catch (err) {
-      fail(`Network error on ${testUrl}: ${err.message}`);
     }
   }
 
