@@ -46,8 +46,16 @@ function pngChunk(type, data) {
   return Buffer.concat([len, body, crc]);
 }
 
+function validateFloatBuffer(floatBuf, caller) {
+  const expected = W * H * 3;
+  if (!floatBuf || typeof floatBuf.length !== 'number' || floatBuf.length < expected) {
+    throw new RangeError(`${caller} expected Float32Array of length >= ${expected}, got ${floatBuf ? floatBuf.length : 0}`);
+  }
+}
+
 // chamakne wale highlights ke upar asli camera lens jaisa soft hdr bloom marne ke liye
 function applyOpticalBloom(floatBuf) {
+  validateFloatBuffer(floatBuf, 'applyOpticalBloom');
   const bright = new Float32Array(W * H * 3);
   const temp = new Float32Array(W * H * 3);
   for (let i = 0; i < W * H * 3; i += 3) {
@@ -108,6 +116,7 @@ function applyOpticalBloom(floatBuf) {
 }
 
 function encodePNG(floatBuf) {
+  validateFloatBuffer(floatBuf, 'encodePNG');
   applyOpticalBloom(floatBuf);
   // float hdr colors ko 8-bit rgb me laate waqt halka tpdf dither daala hai taaki dark space me gande rings na dikhe
   const raw = Buffer.alloc(H * (1 + W * 3));
@@ -173,6 +182,7 @@ function project(x, y, z, fov = 560, camDist = 4.6, cyOffset = 0) {
 }
 
 function splatGlow(buf, px, py, radius, r, g, b, intensity) {
+  if (!(radius > 0) || !Number.isFinite(px) || !Number.isFinite(py) || !Number.isFinite(intensity)) return;
   if (px < -radius || px > W + radius || py < -radius || py > H + radius) return;
   const x0 = Math.max(0, Math.floor(px - radius));
   const x1 = Math.min(W - 1, Math.ceil(px + radius));
@@ -199,10 +209,11 @@ function splatGlow(buf, px, py, radius, r, g, b, intensity) {
 }
 
 function drawGlowLine(buf, x0, y0, x1, y1, radius, r, g, b, intensity) {
+  if (!(radius > 0) || !Number.isFinite(x0) || !Number.isFinite(y0) || !Number.isFinite(x1) || !Number.isFinite(y1)) return;
   const dx = x1 - x0;
   const dy = y1 - y0;
   const len = Math.hypot(dx, dy);
-  if (len > 2400) return;
+  if (!Number.isFinite(len) || len > 2400) return;
   const steps = Math.max(1, Math.ceil(len / Math.max(0.75, radius * 0.42)));
   const scale = intensity / Math.max(1, radius * 0.68);
   for (let i = 0; i <= steps; i++) {
@@ -213,6 +224,9 @@ function drawGlowLine(buf, x0, y0, x1, y1, radius, r, g, b, intensity) {
 
 // 4 kone wale 2d quad ke andar smoked glass wali semi-transparent shading bharne ka jugaad
 function fillGlassQuad(buf, pts, tintR, tintG, tintB, alpha) {
+  if (!Array.isArray(pts) || pts.length !== 4 || pts.some((p) => !p || !Number.isFinite(p[0]) || !Number.isFinite(p[1]))) return;
+  const safeAlpha = Math.max(0, Math.min(1, Number.isFinite(alpha) ? alpha : 0));
+  if (safeAlpha === 0) return;
   let minX = W - 1, maxX = 0, minY = H - 1, maxY = 0;
   for (const [x, y] of pts) {
     if (x < minX) minX = Math.max(0, Math.floor(x));
@@ -240,11 +254,11 @@ function fillGlassQuad(buf, pts, tintR, tintG, tintB, alpha) {
         const edgeRim = Math.exp(-minEdgeDist * 0.09);
         // tircha kanch ka reflection sheen
         const sheen = 0.55 + 0.45 * Math.sin((x * 0.012 - y * 0.016));
-        const aEff = alpha * (0.65 + 0.55 * edgeRim) * (0.75 + 0.25 * sheen);
+        const aEff = safeAlpha * (0.65 + 0.55 * edgeRim) * (0.75 + 0.25 * sheen);
         const o = (y * W + x) * 3;
-        buf[o] = buf[o] * (1 - alpha * 0.55) + tintR * aEff;
-        buf[o + 1] = buf[o + 1] * (1 - alpha * 0.55) + tintG * aEff;
-        buf[o + 2] = buf[o + 2] * (1 - alpha * 0.55) + tintB * aEff;
+        buf[o] = buf[o] * (1 - safeAlpha * 0.55) + tintR * aEff;
+        buf[o + 1] = buf[o + 1] * (1 - safeAlpha * 0.55) + tintG * aEff;
+        buf[o + 2] = buf[o + 2] * (1 - safeAlpha * 0.55) + tintB * aEff;
       }
     }
   }
