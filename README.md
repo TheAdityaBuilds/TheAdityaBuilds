@@ -1,15 +1,15 @@
-<!-- bhai ye aditya pandey (TheAdityaBuilds) ka main github profile readme hai -->
-<!-- saare links aur live github endpoints seedha TheAdityaBuilds ke verified handles pe set hai -->
+<!-- Primary GitHub profile README for Aditya Pandey (TheAdityaBuilds) -->
+<!-- All external links and live telemetry endpoints are configured for TheAdityaBuilds -->
 
 <div align="center">
 
-<!-- hero section - khulte hi ekdum cinema wala feel aana chahiye -->
+<!-- Hero banner -->
 <img src="./assets/hero.svg" width="100%" alt="Aditya Pandey — Engineering Intelligence. Architecting Possibilities. B.Tech CSE (AI & ML) student at Sharda University, Agra." />
 
 <br />
 <br />
 
-<!-- seedha live portfolio pe le jaane wala button -->
+<!-- Live portfolio CTA -->
 <a href="https://aboutaditya.lovable.app">
   <img src="./assets/btn-hero-portfolio.svg" height="44" alt="Explore Live Portfolio — aboutaditya.lovable.app" />
 </a>
@@ -27,7 +27,7 @@
 
 <br />
 
-<!-- quantum computing wala visual vibe - 3d bloch sphere gif aur niche circuit telemetry -->
+<!-- Quantum-inspired 3D Bloch sphere and circuit telemetry showcase -->
 <div align="center">
 
 <img src="./assets/quantum-bloch-3d.gif" width="76%" alt="3D ray-shaded Bloch sphere with precessing quantum state vector, gyroscopic orbital rings, and undulating spacetime probability wave lattice" />
@@ -43,7 +43,7 @@
 
 <br />
 
-<!-- about me section - apna intro, college aur main domain -->
+<!-- Digital identity and academic profile -->
 <div align="center">
   <img src="./assets/about-identity.svg" width="100%" alt="About Aditya Pandey — B.Tech CSE (Artificial Intelligence & Machine Learning) at Sharda University, Agra" />
 </div>
@@ -54,7 +54,7 @@
 
 <br />
 
-<!-- tech stack constellation - boring badge wall ki jagah pura neural map banaya hai -->
+<!-- Technology constellation map and accessible index -->
 <div align="center">
   <img src="./assets/tech-constellation.svg" width="100%" alt="Technology Constellation — Programming, AI & Machine Learning, Frontend Engineering, Backend Engineering, Databases, Development Tools, and Cloud & Deployment" />
 </div>
@@ -77,7 +77,7 @@
 
 <br />
 
-<!-- github stats aur language breakdown - saare live working endpoints seedha TheAdityaBuilds ka data laate hai -->
+<!-- Live GitHub telemetry and language breakdown -->
 <div align="center">
   <img src="./assets/sec-telemetry.svg" width="100%" alt="Live Engineering Universe — GitHub Analytics and Repository Telemetry" />
   <br />
@@ -96,14 +96,14 @@
 
 <br />
 
-<!-- 3d project showcase lab - teeno main projects ke custom 3d cards -->
+<!-- 3D project showcase section -->
 <div align="center">
   <img src="./assets/sec-projects.svg" width="100%" alt="3D Project Showcase — Engineering Laboratory" />
 </div>
 
 <br />
 
-<!-- pehla project: agrauni -->
+<!-- Project 01: AGRAUNI -->
 <div align="center">
   <img src="./assets/project-agrauni.svg" width="100%" alt="AGRAUNI — AI-powered computer vision, Open API integrations, Smartphone-as-sensor concept, and 3D geospatial architecture" />
 </div>
@@ -116,7 +116,7 @@
 - **Core Capabilities:** AI-powered computer vision · Open API integrations · Smartphone-as-sensor concept · 3D geospatial architecture.
 - **Technology Stack:** `Python` · `PyTorch` · `Computer Vision (OpenCV)` · `REST APIs` · `JavaScript`
 - **Project Status:** Concept &amp; Architectural Exploration
-<!-- bhai jab agrauni ka repo ya live link public kar de tab isko uncomment kar lena:
+<!-- Uncomment once the AGRAUNI repository is made public:
 - **Repository:** [GitHub Repository](https://github.com/TheAdityaBuilds/agrauni)
 -->
 
@@ -124,7 +124,7 @@
 
 <br />
 
-<!-- dusra project: chatverse -->
+<!-- Project 02: CHATVERSE -->
 <div align="center">
   <img src="./assets/project-chatverse.svg" width="100%" alt="CHATVERSE — WhatsApp-style communication concept, Reels-inspired content experience, privacy-focused architecture, built with Next.js" />
 </div>
@@ -137,7 +137,7 @@
 - **Core Capabilities:** WhatsApp-style communication concept · Reels-inspired content experience · Privacy-focused architecture · Next.js and modern web technologies.
 - **Technology Stack:** `Next.js` · `React` · `Tailwind CSS` · `Node.js` · `Express.js` · `MongoDB`
 - **Project Status:** Architecture &amp; Prototype Exploration
-<!-- chatverse ka dedicated repo ya live site aate hi ye uncomment mar dena:
+<!-- Uncomment once a dedicated CHATVERSE repository is published:
 - **Repository:** [GitHub Repository](https://github.com/TheAdityaBuilds/chatverse)
 -->
 
@@ -145,7 +145,7 @@
 
 <br />
 
-<!-- teesra project: nexus ai (verified public repo link ke saath) -->
+<!-- Project 03: NEXUS AI (public repository linked) -->
 <div align="center">
   <a href="https://github.com/TheAdityaBuilds/NEXUS-AI">
     <img src="./assets/project-nexus.svg" width="100%" alt="NEXUS AI — AI/ML ecosystem, full-stack engineering, cloud and DevOps workflows, and collaborative technology development" />
@@ -166,7 +166,7 @@
 
 <br />
 
-<!-- contribution matrix - streak, commit graph aur poore saal ka activity calendar -->
+<!-- Contribution matrix: streak stats, activity graph, and annual calendar -->
 <div align="center">
   <img src="./assets/sec-matrix.svg" width="100%" alt="The Contribution Matrix — Temporal Consistency and Commit Telemetry" />
   <br />
@@ -187,35 +187,35 @@
 
 <br />
 
-<!-- milestones wala orbital map - sirf real aur verified cheezein rakhi hai yaha -->
+<!-- Verified academic, community, and project milestones -->
 <div align="center">
   <img src="./assets/milestones-orbital.svg" width="100%" alt="Verified Milestones — B.Tech CSE (AI & ML) at Sharda University Agra, GDG On Campus Membership, and Flagship Project Architectures" />
 </div>
 
 <br />
 
-<!-- gdg on campus sharda university agra community card -->
+<!-- GDG On Campus Sharda University Agra community card -->
 <div align="center">
   <img src="./assets/community-gdg.svg" width="100%" alt="GDG On Campus — Sharda University Agra | Role: Community Member" />
 </div>
 
 <br />
 
-<!-- engineering philosophy quote - thoda clean cinematic quote frame -->
+<!-- Engineering philosophy quote -->
 <div align="center">
   <img src="./assets/philosophy.svg" width="100%" alt="Technology is not merely the art of making things work; it is the discipline of imagining what does not yet exist and engineering its possibility." />
 </div>
 
 <br />
 
-<!-- abhi kya kya explore aur seekh raha hu uska panel -->
+<!-- Active learning vectors -->
 <div align="center">
   <img src="./assets/exploring-panel.svg" width="100%" alt="Currently Exploring — Artificial Intelligence, Machine Learning, Full-Stack Architecture, Computer Vision, Advanced Software Engineering, and Emerging Computing Paradigms" />
 </div>
 
 <br />
 
-<!-- saare verified social links - portfolio, github, linkedin, insta aur email sab chalu hai -->
+<!-- Verified social and contact channels -->
 <div align="center">
   <img src="./assets/sec-connect.svg" width="100%" alt="Establish Transmission — Verified Social Connectivity Channels" />
   <br />
@@ -246,7 +246,7 @@
 
 <br />
 
-<!-- end scene wala sci-fi footer aur live visitor counter -->
+<!-- Profile visitor counter and horizon footer -->
 <div align="center">
   <img src="https://komarev.com/ghpvc/?username=TheAdityaBuilds&label=TELEMETRY%20VISITS&color=315EFB&style=flat-square" alt="GitHub Profile Visitor Counter for TheAdityaBuilds" />
   <br />
