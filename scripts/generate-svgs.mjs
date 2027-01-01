@@ -15,7 +15,42 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ASSETS_DIR = path.resolve(__dirname, '..', 'assets');
-const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, 'asset-data.json'), 'utf8'));
+const ASSET_DATA_PATH = path.join(__dirname, 'asset-data.json');
+
+function loadAssetData(dataPath) {
+  if (!fs.existsSync(dataPath)) {
+    throw new Error(`Missing required asset metadata file: ${dataPath}`);
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+  } catch (err) {
+    throw new Error(`Failed to parse ${dataPath}: ${err.message}`);
+  }
+  if (!parsed || typeof parsed !== 'object' || !parsed.icons || typeof parsed.icons !== 'object' || !parsed.embeds || typeof parsed.embeds !== 'object') {
+    throw new Error(`Invalid asset-data.json schema in ${dataPath}: expected "icons" and "embeds" objects`);
+  }
+  return parsed;
+}
+
+const DATA = loadAssetData(ASSET_DATA_PATH);
+
+function requireEmbed(key) {
+  const b64 = DATA.embeds[key];
+  if (typeof b64 !== 'string' || b64.trim().length === 0) {
+    throw new Error(`Missing or empty base64 embed "${key}" in ${ASSET_DATA_PATH}`);
+  }
+  return b64;
+}
+
+const usedSvgIdCounts = new Map();
+function uniqueSvgId(prefix, raw) {
+  const base = String(raw || '').replace(/[^a-z0-9]/gi, '').toLowerCase() || 'item';
+  const key = `${prefix}-${base}`;
+  const seen = usedSvgIdCounts.get(key) || 0;
+  usedSvgIdCounts.set(key, seen + 1);
+  return seen === 0 ? key : `${key}-${seen}`;
+}
 
 function esc(str) {
   return String(str)
@@ -44,9 +79,12 @@ function visibleIconColor(key, fallbackHex) {
 
 function renderIconGlyph(iconKey, x, y, size = 18, colorOverride = null) {
   const ic = DATA.icons[iconKey] || DATA.icons.neural;
+  if (!ic || typeof ic.path !== 'string' || ic.path.length === 0) {
+    return '';
+  }
   const col = colorOverride || visibleIconColor(iconKey, ic.hex);
   const scale = (size / 24).toFixed(4);
-  return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})"><path d="${ic.path}" fill="${col}"/></g>`;
+  return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)}) scale(${scale})"><path d="${esc(ic.path)}" fill="${esc(col)}"/></g>`;
 }
 
 // har card me kaam aane wale common cosmic gradients, border aur glow filters
@@ -126,7 +164,7 @@ function buildHeroSVG() {
   <g clip-path="url(#h-clip)">
     <rect width="${W}" height="${H}" fill="#03040A"/>
     <!-- piche asli path-traced 3d cosmic core ka render laga hua hai -->
-    <image href="data:image/jpeg;base64,${DATA.embeds.hero}" x="0" y="-28" width="${W}" height="620" preserveAspectRatio="xMidYMid slice"/>
+    <image href="data:image/jpeg;base64,${requireEmbed('hero')}" x="0" y="-28" width="${W}" height="620" preserveAspectRatio="xMidYMid slice"/>
 
     <!-- 3d rings ke charo taraf ghoomte hue live photon dots -->
     <g transform="translate(600, 255)">
@@ -609,7 +647,7 @@ function buildConstellationSVG() {
 // ============================================================================
 function buildProjectCardSVG({ slug, indexCode, title, category, status, statusColor, summaryLines, pillars, stack }) {
   const W = 1200, H = 390;
-  const imgB64 = DATA.embeds[slug];
+  const imgB64 = requireEmbed(slug);
 
   const summarySVG = summaryLines.map((line, i) =>
     `<text x="644" y="${138 + i * 22}" fill="#AAB4C8" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14.5">${esc(line)}</text>`
@@ -711,14 +749,15 @@ function buildProjectCardSVG({ slug, indexCode, title, category, status, statusC
 // ============================================================================
 function buildSectionHeaderSVG(code, title, subtitle, accent = '#21C7D9') {
   const W = 1200, H = 84;
-  const id = code.replace(/[^a-z0-9]/gi, '').toLowerCase();
+  const id = uniqueSvgId('sh', code);
+  const safeAccent = esc(accent);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(title)} — ${esc(subtitle)}">
-  <defs>${commonDefs('sh-' + id)}</defs>
-  <rect width="${W}" height="${H}" rx="14" fill="url(#sh-${id}-bg)" stroke="${accent}" stroke-opacity="0.32" stroke-width="1.2"/>
-  <circle cx="36" cy="42" r="4.5" fill="${accent}" filter="url(#sh-${id}-glow)">
+  <defs>${commonDefs(id)}</defs>
+  <rect width="${W}" height="${H}" rx="14" fill="url(#${id}-bg)" stroke="${safeAccent}" stroke-opacity="0.32" stroke-width="1.2"/>
+  <circle cx="36" cy="42" r="4.5" fill="${safeAccent}" filter="url(#${id}-glow)">
     <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
   </circle>
-  <text x="54" y="36" fill="${accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="3.2">${esc(code)}</text>
+  <text x="54" y="36" fill="${safeAccent}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="3.2">${esc(code)}</text>
   <text x="54" y="59" fill="#F5F7FC" font-family="'Segoe UI', -apple-system, sans-serif" font-size="20" font-weight="700" letter-spacing="2">${esc(title)}</text>
   <text x="1164" y="47" text-anchor="end" fill="#AAB4C8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="1.8">${esc(subtitle)}</text>
 </svg>`;
@@ -983,22 +1022,23 @@ function buildExploringSVG() {
 // ============================================================================
 function buildSocialButtonSVG({ label, sublabel, accent, iconPath, width = 224 }) {
   const W = width, H = 54;
-  const id = label.replace(/[^a-z0-9]/gi, '').toLowerCase();
+  const id = uniqueSvgId('sb', label);
+  const safeAccent = esc(accent);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(label)} — ${esc(sublabel)}">
   <defs>
-    <linearGradient id="sb-${id}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="${id}-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0D132C"/>
       <stop offset="100%" stop-color="#080B16"/>
     </linearGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="12" fill="url(#sb-${id}-bg)" stroke="${accent}" stroke-opacity="0.52" stroke-width="1.3"/>
-  <rect x="12" y="11" width="32" height="32" rx="8" fill="#03040A" stroke="${accent}" stroke-opacity="0.35" stroke-width="1"/>
+  <rect x="0.75" y="0.75" width="${W - 1.5}" height="${H - 1.5}" rx="12" fill="url(#${id}-bg)" stroke="${safeAccent}" stroke-opacity="0.52" stroke-width="1.3"/>
+  <rect x="12" y="11" width="32" height="32" rx="8" fill="#03040A" stroke="${safeAccent}" stroke-opacity="0.35" stroke-width="1"/>
   <g transform="translate(19, 18) scale(0.75)">
-    <path d="${iconPath}" fill="#F5F7FC"/>
+    <path d="${esc(iconPath)}" fill="#F5F7FC"/>
   </g>
-  <text x="56" y="24" fill="${accent}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="2">${esc(sublabel)}</text>
+  <text x="56" y="24" fill="${safeAccent}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" letter-spacing="2">${esc(sublabel)}</text>
   <text x="56" y="40" fill="#F5F7FC" font-family="'Segoe UI', -apple-system, sans-serif" font-size="14" font-weight="700" letter-spacing="0.4">${esc(label)}</text>
-  <circle cx="${W - 20}" cy="27" r="3.2" fill="${accent}">
+  <circle cx="${W - 20}" cy="27" r="3.2" fill="${safeAccent}">
     <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
   </circle>
 </svg>`;
