@@ -17,23 +17,32 @@ const ROOT = path.resolve(__dirname, '..');
 const README_PATH = path.join(ROOT, 'README.md');
 const ASSETS_DIR = path.join(ROOT, 'assets');
 
+let passes = 0;
 let failures = 0;
-function pass(msg) { console.log(`  [PASS] ${msg}`); }
+function pass(msg) { console.log(`  [PASS] ${msg}`); passes++; }
 function fail(msg) { console.error(`  [FAIL] ${msg}`); failures++; }
 
 async function main() {
   console.log('=== 1. README.md Structure & Accessibility Audit ===');
+  if (!fs.existsSync(README_PATH)) {
+    fail(`Missing README.md at ${README_PATH}`);
+    console.error(`\nVALIDATION FAILED WITH ${failures} ISSUE(S).`);
+    process.exit(1);
+  }
   const rawReadme = fs.readFileSync(README_PATH, 'utf8');
   // pehle html comments hata dete hai taaki commented code ke tags ginti me panga na kare
   const activeReadme = rawReadme.replace(/<!--[\s\S]*?-->/g, '');
 
   // github readme me ye tags allowed nahi hote, inko pakad ke check kar lo
+  const tagFailuresBefore = failures;
   for (const bad of ['<script', '<style', '<iframe', '<svg']) {
     if (activeReadme.toLowerCase().includes(bad)) {
       fail(`Forbidden inline tag "${bad}" found in README.md`);
     }
   }
-  pass('No forbidden inline tags (<script>, <style>, <iframe>, inline <svg>) in README.md');
+  if (failures === tagFailuresBefore) {
+    pass('No forbidden inline tags (<script>, <style>, <iframe>, inline <svg>) in README.md');
+  }
 
   // jitne tags khule hai utne band bhi hone chahiye
   for (const tag of ['div', 'details', 'summary', 'p', 'a', 'sub']) {
@@ -51,6 +60,7 @@ async function main() {
   const localSrcs = [];
   const remoteSrcs = [];
 
+  const imgFailuresBefore = failures;
   for (const tag of imgTags) {
     const srcMatch = tag.match(/src="([^"]+)"/i);
     const altMatch = tag.match(/alt="([^"]+)"/i);
@@ -60,7 +70,9 @@ async function main() {
     if (src.startsWith('./')) localSrcs.push(src);
     else if (src.startsWith('http')) remoteSrcs.push(src);
   }
-  pass(`All ${imgTags.length} active <img> elements contain valid src and descriptive alt text`);
+  if (failures === imgFailuresBefore) {
+    pass(`All ${imgTags.length} active <img> elements contain valid src and descriptive alt text`);
+  }
 
   console.log('\n=== 2. Local Asset Integrity Audit ===');
   for (const rel of localSrcs) {
@@ -75,35 +87,44 @@ async function main() {
   }
 
   console.log('\n=== 3. SVG XML & GitHub Content-Security-Policy Audit ===');
-  const svgFiles = fs.readdirSync(ASSETS_DIR).filter((f) => f.endsWith('.svg'));
-  const htmlOnlyEntities = /&(nbsp|ldquo|rdquo|lsquo|rsquo|mdash|ndash|copy|bull|middot);/i;
+  if (!fs.existsSync(ASSETS_DIR)) {
+    fail(`Missing assets directory at ${ASSETS_DIR}`);
+  } else {
+    const svgFiles = fs.readdirSync(ASSETS_DIR).filter((f) => f.endsWith('.svg'));
+    const htmlOnlyEntities = /&(nbsp|ldquo|rdquo|lsquo|rsquo|mdash|ndash|copy|bull|middot);/i;
 
-  for (const file of svgFiles) {
-    const content = fs.readFileSync(path.join(ASSETS_DIR, file), 'utf8');
-    if (!content.includes('xmlns="http://www.w3.org/2000/svg"')) {
-      fail(`${file}: missing SVG xmlns`);
+    const svgFailuresBefore = failures;
+    for (const file of svgFiles) {
+      const content = fs.readFileSync(path.join(ASSETS_DIR, file), 'utf8');
+      if (!content.includes('xmlns="http://www.w3.org/2000/svg"')) {
+        fail(`${file}: missing SVG xmlns`);
+      }
+      if (!content.includes('viewBox="')) {
+        fail(`${file}: missing viewBox`);
+      }
+      if (/<script/i.test(content)) {
+        fail(`${file}: contains forbidden <script>`);
+      }
+      if (/<image[^>]+href="https?:/i.test(content)) {
+        fail(`${file}: contains external HTTP <image> blocked by GitHub SVG CSP`);
+      }
+      const entMatch = content.match(htmlOnlyEntities);
+      if (entMatch) {
+        fail(`${file}: contains HTML-only entity ${entMatch[0]} (invalid in strict XML 1.0)`);
+      }
+      // xml comments hata ke check karo ki kahi khula '&' to nahi bach gaya warna browser xml error fek dega
+      const noComments = content.replace(/<!--[\s\S]*?-->/g, '');
+      const badAmp = noComments.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);/g, '');
+      if (badAmp.includes('&')) {
+        fail(`${file}: contains unescaped '&' character`);
+      }
     }
-    if (!content.includes('viewBox="')) {
-      fail(`${file}: missing viewBox`);
-    }
-    if (/<script/i.test(content)) {
-      fail(`${file}: contains forbidden <script>`);
-    }
-    if (/<image[^>]+href="https?:/i.test(content)) {
-      fail(`${file}: contains external HTTP <image> blocked by GitHub SVG CSP`);
-    }
-    const entMatch = content.match(htmlOnlyEntities);
-    if (entMatch) {
-      fail(`${file}: contains HTML-only entity ${entMatch[0]} (invalid in strict XML 1.0)`);
-    }
-    // xml comments hata ke check karo ki kahi khula '&' to nahi bach gaya warna browser xml error fek dega
-    const noComments = content.replace(/<!--[\s\S]*?-->/g, '');
-    const badAmp = noComments.replace(/&(amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);/g, '');
-    if (badAmp.includes('&')) {
-      fail(`${file}: contains unescaped '&' character`);
+    if (svgFiles.length === 0) {
+      fail('No SVG files found in assets/');
+    } else if (failures === svgFailuresBefore) {
+      pass(`All ${svgFiles.length} SVG files passed XML 1.0 entity, xmlns, viewBox, and GitHub CSP checks`);
     }
   }
-  pass(`All ${svgFiles.length} SVG files passed XML 1.0 entity, xmlns, viewBox, and GitHub CSP checks`);
 
   console.log('\n=== 4. Live Remote Telemetry Endpoint Audit ===');
   for (const url of remoteSrcs) {
@@ -128,7 +149,7 @@ async function main() {
     console.error(`VALIDATION FAILED WITH ${failures} ISSUE(S).`);
     process.exit(1);
   } else {
-    console.log('ALL 12 QUALITY CONTROL CHECKS PASSED (0 ERRORS).');
+    console.log(`ALL ${passes} QUALITY CONTROL CHECKS PASSED (0 ERRORS).`);
   }
 }
 
