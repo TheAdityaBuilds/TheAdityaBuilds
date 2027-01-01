@@ -62,17 +62,28 @@ const BAYER4 = [
 ].map((v) => v / 16 - 0.46875);
 
 function findAxisIdx(val, levels, dither) {
-  const v = Math.max(levels[0], Math.min(levels[levels.length - 1], val));
+  if (!Array.isArray(levels) || levels.length === 0) {
+    throw new Error('findAxisIdx requires a non-empty levels array');
+  }
+  if (levels.length === 1) return 0;
+  const safeVal = Number.isFinite(val) ? val : levels[0];
+  const safeDither = Number.isFinite(dither) ? dither : 0;
+  const v = Math.max(levels[0], Math.min(levels[levels.length - 1], safeVal));
   for (let i = 0; i < levels.length - 1; i++) {
     if (v <= levels[i + 1]) {
-      const frac = (v - levels[i]) / (levels[i + 1] - levels[i]);
-      return frac + dither >= 0.5 ? i + 1 : i;
+      const span = levels[i + 1] - levels[i];
+      if (span <= 0) return i;
+      const frac = (v - levels[i]) / span;
+      return frac + safeDither >= 0.5 ? i + 1 : i;
     }
   }
   return levels.length - 1;
 }
 
 function lzwEncode(indices) {
+  if (!indices || indices.length === 0) {
+    throw new Error('lzwEncode requires at least one pixel index');
+  }
   const minCodeSize = 8;
   const clearCode = 256;
   const eoiCode = 257;
@@ -105,9 +116,15 @@ function lzwEncode(indices) {
 
   emitCode(clearCode, codeSize);
 
-  let prefix = indices[0];
+  if (indices[0] < 0 || indices[0] > 255) {
+    throw new RangeError(`GIF palette index out of range at 0: ${indices[0]}`);
+  }
+  let prefix = indices[0] & 0xff;
   for (let i = 1; i < indices.length; i++) {
-    const k = indices[i];
+    const k = indices[i] & 0xff;
+    if (indices[i] < 0 || indices[i] > 255) {
+      throw new RangeError(`GIF palette index out of range at ${i}: ${indices[i]}`);
+    }
     const trieIdx = (prefix << 8) | k;
     const hit = trie[trieIdx];
     if (hit !== -1) {
@@ -153,6 +170,8 @@ function project(x, y, z, fov = 420, camDist = 4.2) {
 }
 
 function splatGlow(buf, px, py, radius, r, g, b, intensity) {
+  if (!(radius > 0) || !Number.isFinite(px) || !Number.isFinite(py) || !Number.isFinite(intensity)) return;
+  if (px < -radius || px > W + radius || py < -radius || py > H + radius) return;
   const x0 = Math.max(0, Math.floor(px - radius));
   const x1 = Math.min(W - 1, Math.ceil(px + radius));
   const y0 = Math.max(0, Math.floor(py - radius));
@@ -177,9 +196,11 @@ function splatGlow(buf, px, py, radius, r, g, b, intensity) {
 }
 
 function drawGlowLine(buf, x0, y0, x1, y1, radius, r, g, b, intensity) {
+  if (!(radius > 0) || !Number.isFinite(x0) || !Number.isFinite(y0) || !Number.isFinite(x1) || !Number.isFinite(y1)) return;
   const dx = x1 - x0;
   const dy = y1 - y0;
   const len = Math.hypot(dx, dy);
+  if (!Number.isFinite(len) || len > 2400) return;
   const steps = Math.max(1, Math.ceil(len / Math.max(0.8, radius * 0.48)));
   const scale = intensity / Math.max(1, radius * 0.72);
   for (let i = 0; i <= steps; i++) {
