@@ -1,94 +1,77 @@
 # Installation, Customization & Deployment Guide
 
-This repository powers the cinematic GitHub Profile `README.md` for **Aditya Pandey**, engineered with path-traced & HDR-rendered 3D visual assets, a programmatic 3D ray-shaded Bloch sphere animation, and 21 self-contained animated SVG compositions compliant with GitHub's Content-Security-Policy (`img-src data:`).
+This repository powers the GitHub Profile `README.md` for **Aditya Pandey** (`TheAdityaBuilds`), engineered with path-traced and HDR-rendered 3D visual assets, a programmatic 3D ray-shaded Bloch sphere animation, and **22** self-contained animated SVG compositions compliant with GitHub's Content-Security-Policy (`img-src data:`).
 
 ---
 
-## 1. Repository Folder Structure
+## 1. Repository Structure
 
 ```text
-aditya-pandey-github-profile/
-├── README.md                          # main profile readme jo github pe dikhega
-├── DEPLOY.md                          # setup aur github pe chadhane ka pura guide
+TheAdityaBuilds/
+├── README.md                          # Live GitHub profile README rendered on github.com/TheAdityaBuilds
+├── DEPLOY.md                          # Architecture, customization, verification, and deployment guide
 ├── assets/
-│   ├── hero.svg                       # 3d cosmic core + animated orbit wala main hero banner
-│   ├── hero-cosmos-3d.jpg             # raw 1200x620 3d cosmic core render
-│   ├── quantum-bloch-3d.gif           # code se render kiya hua 40-frame 3d bloch sphere gif
-│   ├── quantum-telemetry.svg          # quantum circuit, wave aur lattice wala svg
-│   ├── about-identity.svg             # about me aur college intro wala card
-│   ├── tech-constellation.svg         # 7 cluster wala tech stack map official icons ke saath
-│   ├── sec-telemetry.svg              # github stats section ka top header
-│   ├── sec-projects.svg               # 3d projects lab section ka top header
-│   ├── project-agrauni.svg            # agrauni ka 3d + tech spec card
-│   ├── project-agrauni-3d.png         # agrauni ka alag se 960x520 hdr 3d render
-│   ├── project-chatverse.svg          # chatverse ka 3d + tech spec card
-│   ├── project-chatverse-3d.png       # chatverse ka alag se 960x520 hdr 3d render
-│   ├── project-nexus.svg              # nexus ai ka 3d + tech spec card
-│   ├── project-nexus-3d.png           # nexus ai ka alag se 960x520 hdr 3d render
-│   ├── sec-matrix.svg                 # contribution matrix section ka header
-│   ├── milestones-orbital.svg         # verified milestones wala orbital timeline
-│   ├── community-gdg.svg              # gdg on campus sharda university agra wala card
-│   ├── philosophy.svg                 # engineering philosophy quote wala frame
-│   ├── exploring-panel.svg            # abhi jo topics explore ho rahe hai unka panel
-│   ├── sec-connect.svg                # connect with me section ka header
-│   ├── btn-github.svg                 # github wala dark obsidian button
-│   ├── btn-linkedin.svg               # linkedin wala dark obsidian button
-│   ├── btn-website.svg                # live portfolio button (aboutaditya.lovable.app)
-│   ├── btn-hero-portfolio.svg         # hero ke niche wala live portfolio pill
-│   ├── btn-instagram.svg              # optional insta button (pehle se bana ke rakha hai)
-│   ├── btn-email.svg                  # optional email button (pehle se bana ke rakha hai)
-│   └── footer.svg                     # last wala sci-fi horizon footer
+│   ├── hero.svg                       # Main 3D cosmic core hero banner with animated orbital rings
+│   ├── hero-cosmos-3d.jpg             # Source 1200x620 3D cosmic core render
+│   ├── quantum-bloch-3d.gif           # Programmatically rendered 40-frame 3D Bloch sphere GIF
+│   ├── quantum-telemetry.svg          # Unitary circuit topology, waveform, and lattice visualization
+│   ├── about-identity.svg             # Academic discipline, institution, and domain focus card
+│   ├── tech-constellation.svg         # 7-cluster technology constellation with embedded vector icons
+│   ├── sec-telemetry.svg              # Section header: GitHub analytics & repository telemetry
+│   ├── sec-projects.svg               # Section header: 3D project showcase laboratory
+│   ├── project-agrauni.svg            # AGRAUNI 3D viewport & technical specification card
+│   ├── project-agrauni-3d.png         # Standalone 960x520 HDR 3D render for AGRAUNI
+│   ├── project-chatverse.svg          # CHATVERSE 3D viewport & technical specification card
+│   ├── project-chatverse-3d.png       # Standalone 960x520 HDR 3D render for CHATVERSE
+│   ├── project-nexus.svg              # NEXUS AI 3D viewport & technical specification card
+│   ├── project-nexus-3d.png           # Standalone 960x520 HDR 3D render for NEXUS AI
+│   ├── sec-matrix.svg                 # Section header: contribution matrix & commit telemetry
+│   ├── milestones-orbital.svg         # Orbital timeline of verified academic, community & project milestones
+│   ├── community-gdg.svg              # GDG On Campus — Sharda University, Agra community card
+│   ├── philosophy.svg                 # Engineering philosophy quote composition
+│   ├── exploring-panel.svg            # Active learning vectors & exploration panel
+│   ├── sec-connect.svg                # Section header: connectivity interface
+│   ├── btn-github.svg                 # GitHub profile CTA button
+│   ├── btn-linkedin.svg               # LinkedIn network CTA button
+│   ├── btn-website.svg                # Live portfolio CTA button (aboutaditya.lovable.app)
+│   ├── btn-hero-portfolio.svg         # Hero portfolio launch pill
+│   ├── btn-instagram.svg              # Instagram social CTA button
+│   ├── btn-email.svg                  # Direct email inquiry CTA button
+│   └── footer.svg                     # Orbital horizon closing footer
 └── scripts/
-    ├── render-quantum-3d-gif.mjs      # pure node se 3d bloch sphere gif banane wala script
-    ├── render-projects-3d.mjs         # teeno projects ke 3d png render karne wala script
-    ├── generate-svgs.mjs              # saare 22 svg generate karne wala master script
-    └── asset-data.json                # simple-icons ke paths aur 3d base64 frames ka data
+    ├── render-quantum-3d-gif.mjs      # Pure Node.js 3D Bloch sphere & LZW GIF encoder (zero deps)
+    ├── render-projects-3d.mjs         # Pure Node.js 960x520 HDR 3D PNG renderer (zero deps)
+    ├── generate-svgs.mjs              # Master generator for all 22 animated SVG compositions
+    ├── verify-profile.mjs             # Structure, asset integrity, SVG CSP, and endpoint verifier
+    └── asset-data.json                # Embedded Simple Icons vector paths and base64 3D renders
 ```
 
 ---
 
-## 2. Replacing Placeholder Links (`README.md`)
+## 2. Profile Configuration & Customization (`README.md`)
 
-To avoid fabricated usernames, contact details, or fake repository URLs, all personal endpoints use two clean search-and-replace tokens:
+In `TheAdityaBuilds/TheAdityaBuilds`, all live profile endpoints and social channels are already configured:
 
-### Step A — Activate Live GitHub Analytics & Profile Link
-Open `README.md` in VS Code (or any editor), press `Ctrl + H` (Find & Replace), and replace **all occurrences** of:
+- **GitHub Telemetry (`TheAdityaBuilds`):** Powers `github-profile-summary-cards`, `streak-stats.demolab.com`, `github-readme-activity-graph`, `ghchart.rshah.org`, and the `komarev.com/ghpvc` visitor counter.
+- **Active Channels:** Live Portfolio (`https://aboutaditya.lovable.app`), GitHub (`TheAdityaBuilds`), LinkedIn (`adityapandey9669`), Instagram (`adityapandey_9669`), and Direct Email (`ap294105@gmail.com`).
+- **Project Links:** `NEXUS-AI` links directly to `https://github.com/TheAdityaBuilds/NEXUS-AI`. `AGRAUNI` and `CHATVERSE` retain commented repository link blocks inside their `<details>` sections in `README.md` until dedicated public repositories are published.
 
-- **Find:** `YOUR_GITHUB_USERNAME`
-- **Replace with:** Your exact GitHub username (for example, `adityapandey` — without `@`).
-
-This single replacement activates:
-1. Live Profile Details & Contribution Overview (`github-profile-summary-cards`)
-2. Live Repository Stats & Language Breakdown cards
-3. Live Contribution Streak Telemetry (`streak-stats.demolab.com`)
-4. Live Commit Activity Graph (`github-readme-activity-graph`)
-5. Live Annual Contribution Calendar (`ghchart.rshah.org`)
-6. Your GitHub Connectivity Button & Profile Visitor Counter (`komarev.com/ghpvc`)
-
-### Step B — Activate LinkedIn Connectivity
-Press `Ctrl + H` in `README.md`:
-
-- **Find:** `YOUR_LINKEDIN_USERNAME`
-- **Replace with:** Your LinkedIn profile slug (the part after `linkedin.com/in/`).
-
-### Step C — Enable Optional Social Channels & Project Links (When Ready)
-- **Live Portfolio (`https://aboutaditya.lovable.app`):** Already active and linked in the Hero launch pill, the Digital Identity section, and the Connectivity Interface.
-- **Instagram / Email:** In Section 12 (`CONNECT WITH ME`) of `README.md`, pre-rendered obsidian buttons (`./assets/btn-instagram.svg`, `./assets/btn-email.svg`) are included in `assets/` inside an HTML comment block. Uncomment only the channels you want public and insert your verified handle/address.
-- **Project Repositories & Live Deployments:** Under `AGRAUNI`, `CHATVERSE`, and `NEXUS AI` (`<details>` blocks), uncomment the `Repository` and/or `Live Preview` lines once those repositories or deployments are publicly accessible.
+### Reusing or Forking for Another Profile
+If you fork this repository for a different GitHub account:
+1. Update every `TheAdityaBuilds` occurrence in `README.md` to your target GitHub username.
+2. Update the LinkedIn, Instagram, Portfolio, and `mailto:` links in `README.md` (and update any personal copy inside `scripts/generate-svgs.mjs` before regenerating SVGs).
+3. Run `node scripts/verify-profile.mjs` to confirm all links, local assets, and live telemetry cards pass with zero errors.
 
 ---
 
-## 3. Deploying to Your GitHub Profile Repository
+## 3. Deploying to a GitHub Profile Repository
 
-GitHub renders a special profile README when a public repository has the **exact same name as your GitHub username** (e.g., `https://github.com/<username>/<username>`).
+GitHub renders a special profile `README.md` whenever a **public** repository matches your exact GitHub username (`https://github.com/<username>/<username>`).
 
 ### Option 1 — Deploy via Git CLI (Recommended)
 
-1. On GitHub, create a **New Repository**:
-   - **Repository name:** `<your-exact-github-username>`
-   - **Visibility:** **Public** (required by GitHub for profile READMEs)
-   - Leave *"Initialize this repository with a README"* unchecked if pushing from this folder.
-2. Open PowerShell or Terminal in this project folder and run:
+1. Create a public repository named `<your-exact-github-username>` on GitHub without initializing a default README.
+2. Push this repository from your local workspace:
 
 ```powershell
 git init
@@ -99,28 +82,34 @@ git remote add origin https://github.com/<your-exact-github-username>/<your-exac
 git push -u origin main
 ```
 
-*(Note: Keep `DEPLOY.md` and `scripts/` in the repo or exclude `DEPLOY.md` if you prefer—GitHub only displays `README.md` on your profile page while serving `./assets/*` seamlessly.)*
+*(GitHub renders `README.md` on the profile overview while serving `./assets/*`, and ignores `DEPLOY.md` and `scripts/` on the profile page.)*
 
 ### Option 2 — Upload via GitHub Web Interface
 
 1. Open your `<username>/<username>` repository on GitHub.
-2. Click **Add file → Upload files**.
-3. Drag and drop `README.md` and the entire `assets/` folder (preserving the `assets/` folder name so `./assets/*.svg` and `./assets/*.gif` resolve properly).
-4. Click **Commit changes**.
+2. Choose **Add file → Upload files**.
+3. Upload `README.md` and the complete `assets/` directory (preserving relative `./assets/*` paths).
+4. Commit directly to `main`.
 
 ---
 
-## 4. Regenerating Assets Programmatically (Optional)
+## 4. Regenerating & Verifying Assets Programmatically
 
-All programmatic 3D and SVG generators in `scripts/` use **zero external npm dependencies** and run directly on Node.js (`v18+`):
+All rendering, SVG generation, and verification scripts in `scripts/` use **zero external npm dependencies** and run directly on **Node.js v18+** (required for built-in `fetch` and `AbortSignal.timeout`):
 
 ```powershell
-# 40-frame 3d bloch sphere aur wave wala gif dobara render karne ke liye
+# Re-render the 40-frame 3D Bloch sphere animated GIF (assets/quantum-bloch-3d.gif)
 node scripts/render-quantum-3d-gif.mjs
 
-# teeno projects ke 960x520 hdr 3d png dobara banane ke liye
+# Re-render the three 960x520 HDR 3D project showcase PNGs
 node scripts/render-projects-3d.mjs
 
-# saare 22 animated svg cards ek baar me regenerate karne ke liye
+# Regenerate all 22 self-contained animated SVG compositions in assets/
 node scripts/generate-svgs.mjs
+
+# Run full README structure, asset integrity, SVG CSP, and live telemetry endpoint checks
+node scripts/verify-profile.mjs
+
+# Run offline verification in CI or air-gapped environments (skips live HTTP checks)
+node scripts/verify-profile.mjs --skip-network
 ```
